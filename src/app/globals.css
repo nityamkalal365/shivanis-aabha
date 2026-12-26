@@ -1,26 +1,249 @@
 @import "tailwindcss";
 
+@theme {
+  --font-heading: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-lato), Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-brand-green: #214c3c;
+  --color-brand-green-hover: #193d30;
+  --color-brand-green-light: #2d6651;
+  --color-brand-green-subtle: #ebf1ee;
+
+  --color-brand-gold: #c6a15b;
+  --color-brand-gold-hover: #b38f48;
+  --color-brand-gold-light: #d8ba7c;
+  --color-brand-gold-subtle: #faf5eb;
+
+  --color-brand-cream: #f7f3e9;
+  --color-brand-cream-surface: #fdfbf7;
+  --color-brand-cream-muted: #ede6d6;
+  --color-brand-cream-dark: #e2dac8;
+
+  --color-brand-charcoal: #292c25;
+  --color-brand-charcoal-muted: #5c6057;
+  --color-brand-charcoal-light: #83877e;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --background: #f7f3e9;
+  --foreground: #292c25;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Core Brand Tokens */
+  --brand-green: #214c3c;
+  --brand-green-hover: #193d30;
+  --brand-green-light: #2d6651;
+  --brand-green-subtle: #ebf1ee;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --brand-gold: #c6a15b;
+  --brand-gold-hover: #b38f48;
+  --brand-gold-light: #d8ba7c;
+  --brand-gold-subtle: #faf5eb;
+
+  --brand-cream: #f7f3e9;
+  --brand-cream-surface: #fdfbf7;
+  --brand-cream-muted: #ede6d6;
+  --brand-cream-dark: #e2dac8;
+
+  --brand-charcoal: #292c25;
+  --brand-charcoal-muted: #5c6057;
+  --brand-charcoal-light: #83877e;
+
+  /* Shadows */
+  --shadow-luxury-sm: 0 2px 8px -2px rgba(41, 44, 37, 0.06);
+  --shadow-luxury: 0 10px 30px -4px rgba(41, 44, 37, 0.08), 0 2px 6px -1px rgba(41, 44, 37, 0.04);
+  --shadow-luxury-hover: 0 18px 40px -6px rgba(41, 44, 37, 0.12), 0 6px 14px -2px rgba(41, 44, 37, 0.06);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--brand-cream);
+  color: var(--brand-charcoal);
+  font-family: var(--font-body);
+}
+
+/* Accessible focus styling */
+:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 3px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Container Utilities */
+.container-luxury {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-luxury {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-luxury {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+.container-luxury-narrow {
+  width: 100%;
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-luxury-narrow {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Button Component Utilities */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.875rem 1.75rem;
+  min-height: 48px;
+  border-radius: 2px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--brand-green);
+  color: var(--brand-cream);
+  border-color: var(--brand-green);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-green-hover);
+  border-color: var(--brand-green-hover);
+  box-shadow: 0 4px 14px rgba(33, 76, 60, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--brand-green);
+  border-color: var(--brand-green);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--brand-green);
+  color: var(--brand-cream);
+  box-shadow: 0 4px 14px rgba(33, 76, 60, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  background-color: var(--brand-gold);
+  color: var(--brand-charcoal);
+  border-color: var(--brand-gold);
+}
+
+.btn-gold:hover:not(:disabled) {
+  background-color: var(--brand-gold-hover);
+  border-color: var(--brand-gold-hover);
+  box-shadow: 0 4px 14px rgba(198, 161, 91, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--brand-charcoal);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--brand-cream-muted);
+  color: var(--brand-green);
+}
+
+/* Editorial Dividers & Accents */
+.editorial-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--brand-gold);
+}
+
+.editorial-divider::before,
+.editorial-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--brand-cream-dark);
+}
+
+.editorial-divider:not(:empty)::before {
+  margin-right: 1.25rem;
+}
+
+.editorial-divider:not(:empty)::after {
+  margin-left: 1.25rem;
+}
+
+/* Motion stays decorative: content remains available without animations. */
+@keyframes home-arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes home-reveal {
+  from { opacity: 0.7; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro { animation: home-arrive 700ms ease-out both; }
+  .hero-art { animation: home-arrive 900ms 100ms ease-out both; }
+
+  @supports (animation-timeline: view()) {
+    .home-motion section:not(:first-child) > .container-luxury {
+      animation: home-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+
+  @media (hover: hover) {
+    .home-motion article {
+      transition: transform 350ms ease, box-shadow 350ms ease, border-color 350ms ease;
+    }
+    .home-motion article:hover { transform: translateY(-4px); }
+  }
 }
